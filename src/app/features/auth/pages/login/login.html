@@ -1,0 +1,38 @@
+<section class="flex min-h-screen items-center justify-center bg-slate-950 px-4">
+  <div class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/80 p-6 shadow-2xl backdrop-blur">
+    <h1 class="mb-2 text-2xl font-semibold text-slate-100">Sign in</h1>
+    <p class="mb-6 text-sm text-slate-400">Use `admin` / `1234` for demo access.</p>
+
+    <form (ngSubmit)="onLogin()" class="space-y-4">
+      <div class="space-y-1">
+        <label class="text-xs text-slate-400">Username</label>
+        <input
+          [(ngModel)]="username"
+          name="username"
+          placeholder="Enter username"
+          class="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-100 outline-none transition focus:border-blue-400"
+        />
+      </div>
+      <div class="space-y-1">
+        <label class="text-xs text-slate-400">Password</label>
+        <input
+          [(ngModel)]="password"
+          name="password"
+          type="password"
+          placeholder="Enter password"
+          class="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-100 outline-none transition focus:border-blue-400"
+        />
+      </div>
+      @if (showError) {
+        <p class="text-sm text-red-400">Invalid credentials. Please try again.</p>
+      }
+      <app-button type="submit" class="block w-full" [disabled]="isLoading">
+        {{ isLoading ? 'Logging in...' : 'Login' }}
+      </app-button>
+      <p class="text-sm text-slate-400">
+        No account?
+        <a routerLink="/auth/register" class="text-blue-300 hover:text-blue-200">Create one</a>
+      </p>
+    </form>
+  </div>
+</section>

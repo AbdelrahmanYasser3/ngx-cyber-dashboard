@@ -1,0 +1,35 @@
+<aside
+  class="fixed left-0 top-0 h-screen border-r border-slate-800/80 bg-slate-950/90 px-3 py-5 shadow-2xl backdrop-blur transition-all duration-300 lg:sticky"
+  [class.w-20]="collapsed"
+  [class.w-72]="!collapsed"
+  [class.-translate-x-full]="!open"
+  [class.translate-x-0]="open"
+  [class.lg:translate-x-0]="true"
+>
+  <div class="mb-8 flex items-center gap-3 rounded-xl px-2 py-3">
+    <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/20 text-blue-300">
+      <fa-icon [icon]="faShield"></fa-icon>
+    </span>
+    @if (!collapsed) {
+      <div>
+        <h2 class="text-base font-semibold tracking-wide text-blue-300">CyberSecure</h2>
+        <p class="text-xs text-slate-400">SOC Command Panel</p>
+      </div>
+    }
+  </div>
+
+  <nav class="space-y-2 text-sm">
+    @for (item of navItems; track item.link) {
+      <a
+        [routerLink]="item.link"
+        routerLinkActive="bg-blue-500/20 text-blue-300 border-blue-500/50"
+        class="group flex items-center gap-3 rounded-xl border border-transparent px-3 py-2 text-slate-300 transition hover:border-blue-500/40 hover:bg-slate-900 hover:text-slate-100"
+      >
+        <fa-icon [icon]="item.icon" class="text-base"></fa-icon>
+        @if (!collapsed) {
+          <span>{{ item.label }}</span>
+        }
+      </a>
+    }
+  </nav>
+</aside>

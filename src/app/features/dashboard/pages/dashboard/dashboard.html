@@ -1,0 +1,75 @@
+<section class="space-y-6">
+  <!-- Actions Header -->
+  <div class="flex items-center justify-between pb-2">
+    <h1 class="text-2xl font-bold text-slate-100 placeholder:text-transparent">Dashboard Overview</h1>
+    <div class="flex items-center gap-3">
+      <button 
+        (click)="onViewDetails()"
+        class="rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-medium text-slate-300 transition-all duration-200 hover:border-slate-500 hover:bg-slate-700 hover:text-white"
+      >
+        View Details
+      </button>
+      <button 
+        (click)="onScan()"
+        class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow shadow-blue-500/20 transition-all duration-200 hover:scale-105 hover:bg-blue-500 hover:shadow-blue-500/40"
+      >
+        Scan Now
+      </button>
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <ng-container *ngFor="let stat of stats">
+      <app-card [title]="stat.label">
+        <div class="flex items-end justify-between">
+          <p class="text-2xl font-semibold text-slate-100">{{ stat.value }}</p>
+          <span class="text-xs text-blue-300">{{ stat.delta }}</span>
+        </div>
+      </app-card>
+    </ng-container>
+  </div>
+
+  <div class="grid gap-4 xl:grid-cols-3">
+    <app-card title="Threat Activity" class="xl:col-span-2">
+      <app-chart-wrapper type="line" [data]="lineData" [options]="chartOptions"></app-chart-wrapper>
+    </app-card>
+    <app-card title="Vulnerability Report (Risk Level)">
+      <app-chart-wrapper type="doughnut" [data]="doughnutData" [options]="chartOptions"></app-chart-wrapper>
+    </app-card>
+  </div>
+
+  <div class="grid gap-4 xl:grid-cols-3">
+    <app-card title="Incidents Summary" class="xl:col-span-2">
+      <app-chart-wrapper type="bar" [data]="barData" [options]="chartOptions"></app-chart-wrapper>
+    </app-card>
+    <app-card title="Network Traffic">
+      <div
+        class="flex h-64 flex-col justify-center rounded-xl border border-slate-700 bg-slate-800/50 p-6 text-slate-300 shadow-inner"
+      >
+        <div class="space-y-4">
+          <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+            <span class="text-sm font-medium text-slate-400">Inbound Traffic</span>
+            <span class="text-lg font-bold text-blue-400">1.2 TB/s</span>
+          </div>
+          <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+            <span class="text-sm font-medium text-slate-400">Outbound Traffic</span>
+            <span class="text-lg font-bold text-indigo-400">854 GB/s</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-sm font-medium text-slate-400">Active Connections</span>
+            <span class="text-lg font-bold text-slate-100">45,210</span>
+          </div>
+        </div>
+      </div>
+    </app-card>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <app-card title="Recent Alerts">
+      <app-list-table [headers]="['Alert', 'Severity', 'Time']" [rows]="alertRows"></app-list-table>
+    </app-card>
+    <app-card title="User Activity">
+      <app-list-table [headers]="['User', 'Action', 'Time']" [rows]="activityRows"></app-list-table>
+    </app-card>
+  </div>
+</section>

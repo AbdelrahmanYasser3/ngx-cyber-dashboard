@@ -1,0 +1,33 @@
+<section class="flex min-h-screen items-center justify-center bg-slate-950 px-4">
+  <div class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/80 p-6 shadow-2xl backdrop-blur">
+    <h1 class="mb-2 text-2xl font-semibold text-slate-100">Create account</h1>
+    <p class="mb-6 text-sm text-slate-400">Demo form for starter-kit workflows.</p>
+    <form class="space-y-4">
+      <input
+        [(ngModel)]="name"
+        name="name"
+        placeholder="Full name"
+        class="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-100 outline-none transition focus:border-blue-400"
+      />
+      <input
+        [(ngModel)]="email"
+        name="email"
+        placeholder="Email"
+        type="email"
+        class="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-100 outline-none transition focus:border-blue-400"
+      />
+      <input
+        [(ngModel)]="password"
+        name="password"
+        placeholder="Password"
+        type="password"
+        class="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-100 outline-none transition focus:border-blue-400"
+      />
+      <app-button type="button" class="block w-full">Register</app-button>
+      <p class="text-sm text-slate-400">
+        Already have an account?
+        <a routerLink="/auth/login" class="text-blue-300 hover:text-blue-200">Sign in</a>
+      </p>
+    </form>
+  </div>
+</section>
